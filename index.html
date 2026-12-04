@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matériel Sélectronix</title>
+<meta name="theme-color" content="#dd1b32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matériel">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: utile et direct, pour la shop et le chantier
+   IDEA: le registre de sorties de la shop, devenu app de téléphone, cousine de l'app des bons
+   PICTURE: le téléphone lui-même, avec l'app qui fonctionne
+   COLOUR and TYPE: rouge Sélectronix (même famille que l'app des bons), vert pour les retours, orange pour le hors liste
+   LAYOUT: choix Android / iPhone en haut, téléphone au centre ; plein écran sur un vrai téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#e6e9ef,#0b0d11);--ink:light-dark(#111418,#f2f3f5);--mut:light-dark(#5f6670,#9aa0a8);--line:light-dark(#d5d8de,#2e3138);--pri:light-dark(#d4202c,#ff5a62);--pri2:light-dark(#fde3e4,#4a1518);--or:#d96a00;--orb:light-dark(#fff0dc,#3a2508);--ok:light-dark(#1e8e3e,#5cc97a);--okb:light-dark(#e2f4e6,#123320);--sc:#fff;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.stage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 12px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:760px}
+.seg{display:inline-flex;background:light-dark(#fff,#1c1e23);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-size:15px;padding:8px 20px;border-radius:999px;color:var(--ink);min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.note{font-size:13px;color:var(--mut);max-width:420px}
+.phone{width:390px;height:min(820px,calc(100dvh - 100px));min-height:620px;border:10px solid #111;border-radius:46px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--sc);color:var(--ink);box-shadow:0 30px 60px -24px rgba(0,0,0,.4)}
+.phone.ios{--sc:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.phone.android{--sc:light-dark(#f8f9fd,#111318);--card:light-dark(#eceff7,#1e2128);font-family:Roboto,system-ui,sans-serif}
+@media(max-width:600px){.stage{padding:0;gap:0}.bar{padding:8px;width:100%;background:light-dark(#fff,#16181c);border-bottom:1px solid var(--line)}.bar .note{display:none}.phone{width:100%;height:calc(100dvh - 58px);min-height:0;border:0;border-radius:0;box-shadow:none}}
+.top{padding:12px 12px 8px;display:flex;align-items:center;gap:4px;min-height:58px;background:var(--sc)}
+.top h1{margin:0;flex:1;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ios .top.big{flex-wrap:wrap;padding:10px 16px 6px}.ios .top.big h1{font-size:32px;font-weight:700;flex-basis:100%;order:2;line-height:1.1}.ios .top.big .ib{order:1;margin-left:auto}
+.ios .top:not(.big) h1{text-align:center}
+.android .top h1{font-size:22px;font-weight:400;padding-left:6px}
+.sp{width:44px;flex:none}
+.ib{border:0;background:none;color:var(--pri);font:inherit;font-size:17px;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer;justify-content:center;flex:none}
+.android .ib{color:var(--ink);border-radius:50%}
+.scr{flex:1;overflow-y:auto;padding:2px 0 120px}
+.who{margin:0 16px 10px;font-size:14px;color:var(--mut)}.who button{border:0;background:none;color:var(--pri);font:inherit;padding:0 4px;min-height:36px;cursor:pointer}
+.lbl{font-size:13px;color:var(--mut);margin:20px 32px 6px}
+.android .lbl{margin:22px 28px 8px;color:var(--pri);font-weight:500;font-size:14px}
+.grp{background:var(--card);margin:0 16px;border-radius:12px;overflow:hidden}
+.android .grp{border-radius:20px}
+.android .grp.list{background:none;border-radius:0;overflow:visible}.android .grp.list>.row{background:var(--card);border-radius:16px;margin-bottom:8px;border:0}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:50px;border-bottom:.5px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit}
+button.row{cursor:pointer}
+.grp>.row:last-child,.grp>.fld:last-child,.grp>.mat:last-child{border-bottom:0}
+.android .row,.android .fld{border-bottom:0}
+.rb{flex:1}.rt{font-weight:600;font-size:16px}.rs{font-size:14px;color:var(--mut);margin-top:2px}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--pri2);color:var(--pri);white-space:nowrap;font-weight:600;flex:none}.chip.ok{background:var(--okb);color:var(--ok)}.chip.gr{background:light-dark(#e8e9ec,#2a2c31);color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 24px}
+.flt{display:flex;gap:8px;margin:4px 16px 4px}
+.ios .flt{background:light-dark(#e3e3e8,#1c1c1e);border-radius:9px;padding:2px;gap:0}
+.flt button{font:inherit;font-size:15px;color:var(--ink);min-height:40px;cursor:pointer;flex:1}
+.ios .flt button{border:0;background:none;padding:6px;border-radius:7px}
+.ios .flt button[aria-pressed=true]{background:light-dark(#fff,#3a3a3c);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.android .flt button{border:1px solid var(--line);background:none;border-radius:8px;padding:6px 14px}
+.android .flt button[aria-pressed=true]{background:var(--pri2);border-color:transparent;font-weight:500}
+.flt.ret button[aria-pressed=true]{color:var(--ok)}.android .flt.ret button[aria-pressed=true]{background:var(--okb)}
+.fld{display:block;padding:10px 16px;border-bottom:.5px solid var(--line)}
+.fl{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);width:100%;background:none;border:0;padding:4px 0;outline:none;border-radius:0}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+select:disabled{opacity:.5}
+.android .fld{padding:8px 16px}
+.android input:not([type=search]),.android select{border:1px solid var(--mut);border-radius:6px;padding:12px;background-color:var(--sc)}
+.android .fld:first-child{padding-top:14px}.android .grp>.fld:last-child{padding-bottom:14px}
+.android input:focus,.android select:focus{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.ro{font-size:16px;padding:4px 0}
+.mat{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-bottom:.5px solid var(--line)}
+.android .mat{border-bottom:0}
+.mat .nm{flex:1;font-size:15px}.mat small{display:block;color:var(--mut);font-size:13px}
+.mat.hors{background:var(--orb)}.mat.hors small{color:var(--or);font-weight:600}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;flex:none;background:var(--sc)}
+.stp button{width:40px;height:40px;border:0;background:none;color:var(--pri);font-size:22px;line-height:1;cursor:pointer}
+.stp b{min-width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.qty{font-weight:600;flex:none;font-variant-numeric:tabular-nums}
+.qty.neg{color:var(--ok)}
+.add{color:var(--pri);font-weight:500}
+.btn{display:block;width:calc(100% - 32px);margin:24px 16px 0;min-height:50px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.android .btn{border-radius:999px;font-weight:500;font-size:15px}
+.btn.ok{background:var(--ok);color:light-dark(#fff,#08210f)}
+.btn.sec{background:none;color:var(--pri);border:1px solid var(--line)}
+.inl{display:flex;gap:8px;align-items:center;padding:8px 8px 8px 16px}
+.inl button{flex:none}
+.info{margin:14px 16px 0;padding:12px 14px;border-radius:12px;background:var(--pri2);color:var(--ink);font-size:14px}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;border-top:.5px solid var(--line);background:color-mix(in srgb,var(--sc) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:6px 0 20px;z-index:2}
+.nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;cursor:pointer}
+.nav button[aria-current=page]{color:var(--pri)}
+.android .nav{border-top:0;background:var(--card);padding:12px 0 16px}
+.android .nav button{font-size:12px;font-weight:500;color:var(--ink);gap:4px}
+.android .nav svg{padding:4px 20px;border-radius:999px;box-sizing:content-box}
+.android .nav button[aria-current=page] svg{background:var(--pri2);color:var(--pri)}
+.login{padding:48px 0 24px}
+.logo{display:flex;align-items:center;gap:12px;margin:0 24px 28px}
+.logo svg{flex:none}.logo b{display:block;font-size:24px;line-height:1.1}.logo span{color:var(--mut);font-size:15px}
+.err{color:#c62828;font-size:14px;margin:10px 24px 0;min-height:20px}
+.fine{font-size:13px;color:var(--mut);margin:18px 24px 0}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;z-index:5}
+.sh{background:var(--sc);width:100%;height:84%;border-radius:14px 14px 0 0;display:flex;flex-direction:column}
+.android .sh{border-radius:28px 28px 0 0}
+.shh{display:flex;align-items:center;gap:8px;padding:10px 8px 6px 16px}.shh h2{flex:1;margin:0;font-size:17px;font-weight:600}
+.srch{display:flex;align-items:center;gap:8px;margin:0 16px 10px;background:light-dark(#e3e3e8,#1c1c1e);border-radius:10px;padding:0 10px;color:var(--mut)}
+.android .srch{border-radius:999px;background:var(--card);padding:0 16px}
+.srch input{padding:10px 0}
+.lst{flex:1;overflow:auto;padding-bottom:24px}
+.lst .row{background:var(--card)}
+.lst .horsadd{background:var(--orb);color:var(--or);font-weight:600}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:light-dark(#1f2328,#e9ebee);color:light-dark(#fff,#111);border-radius:12px;padding:14px 16px;font-size:15px;z-index:4;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ov.c{align-items:center;justify-content:center}
+.dl{background:var(--card);margin:24px;border-radius:14px;padding:20px;max-width:320px}
+.ios .dl{background:light-dark(#f2f2f7,#2c2c2e);text-align:center}
+.android .dl{border-radius:28px;background:var(--sc);padding:24px}
+.dl h2{font-size:18px;margin:0 0 8px}.dl p{margin:0 0 16px;font-size:15px;color:var(--mut)}
+.dla{display:flex;gap:8px;justify-content:flex-end}.ios .dla{justify-content:stretch}
+.dla button{border:0;background:none;color:var(--pri);font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 14px;cursor:pointer;flex:none}.ios .dla button{flex:1}
+.dla .del{color:#c62828}
+.btn.dan{background:none;color:#c62828;border:1px solid var(--line);margin-top:12px}
+.sub{font-size:13px;font-weight:600;color:var(--mut);padding:10px 16px 4px;text-transform:none}
+
+.phone{width:100%;max-width:640px;margin:0 auto;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+@media(min-width:641px){body{padding:0}.phone{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.top{padding-top:calc(12px + env(safe-area-inset-top))}
+.nav{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.stp .qin{width:52px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border:0!important;padding:4px 0!important;background:none!important;box-shadow:none!important}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri2);color:var(--pri);font-weight:700;font-size:14px;flex:none}
+button:disabled{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+<div class="phone" id="ph"></div>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwuhipD8Yrh1ipmfRlpBz8WVnb93vZpa-RWKJ2B6_9w8c5hkeBXI0kquXE0Ha-FAPkP2w/exec';
+const ph=document.getElementById('ph');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const sv=(p,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={plus:sv('<path d="M12 5v14M5 12h14"/>'),bi:sv('<path d="M15 5l-7 7 7 7"/>',26),ba:sv('<path d="M20 12H5M11 5l-7 7 7 7"/>'),box:sv('<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>'),hist:sv('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),fold:sv('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),dl:sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),srch:sv('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',18),x:sv('<path d="M6 6l12 12M18 6L6 18"/>',20),ref:sv('<path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/>',22)};
+const LOGO='<img src="icon-192.png" width="56" height="56" alt="" style="border-radius:13px;flex:none">';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const run=(fn,...a)=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>{if(!r.ok)throw new Error('Pas de connexion. Réessaie.');return r.json()}).then(r=>{if(r.err)throw new Error(r.err);return r.ok});
+const ua=navigator.userAgent;
+const S={plat:/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':'android',
+  jeton:store.get('mat-jeton'),nom:null,admin:false,projets:[],base:[],articles:[],noms:[],
+  view:'login',dr:{pj:'',pa:'',type:'Sortie',l:[]},hist:null,fp:'',cur:null,ed:null,bilan:null,
+  sheet:false,dlg:false,q:'',busy:'',err:'',toast:''};
+const ios=()=>S.plat==='ios';
+const pj=id=>S.projets.find(p=>p.id===id);
+
+function nav(){
+  const v=S.view,on=k=>(v===k||(k==='hist'&&v==='mvt')||(k==='proj'&&(v==='projet'||v==='base')))?' aria-current="page"':'';
+  return `<nav class="nav"><button data-a="go" data-i="sortie"${on('sortie')}>${I.box}Sortie</button><button data-a="go" data-i="hist"${on('hist')}>${I.hist}Historique</button>${S.admin?`<button data-a="go" data-i="proj"${on('proj')}>${I.fold}Projets</button>`:''}<button data-a="go" data-i="inst"${on('inst')}>${I.dl}Installer</button></nav>`;
+}
+function topBack(t,to,lab){return `<div class="top"><button class="ib" data-a="go" data-i="${to}" aria-label="Retour">${ios()?I.bi+lab:I.ba}</button><h1>${esc(t)}</h1><span class="sp"></span></div>`}
+const errBox=()=>`<div class="err" role="alert">${esc(S.err)}</div>`;
+function vLoad(){return `<div class="scr login"><div class="logo">${LOGO}<div><b>Sélectronix</b><span>Matériel de la shop</span></div></div><p class="fine">Chargement…</p>${errBox()}${S.err?'<button class="btn" data-a="boot">Réessayer</button>':''}</div>`}
+function vLogin(){
+  const dernier=store.get('mat-nom')||store.get('bt-nom');
+  return `<div class="scr login"><div class="logo">${LOGO}<div><b>Sélectronix</b><span>Matériel de la shop</span></div></div>
+  <div class="grp"><label class="fld"><span class="fl">Ton nom</span><select id="u"><option value="">Choisis ton nom</option>${S.noms.map(t=>`<option${t===dernier?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
+  <label class="fld"><span class="fl">Code personnel</span><input id="c" type="password" autocomplete="off" placeholder="••••"></label></div>
+  ${errBox()}
+  <button class="btn" data-a="login"${S.busy?' disabled':''}>${S.busy?'Connexion…':'Entrer'}</button>
+  <p class="fine">Même nom et même code que dans l'app des bons. Tu restes connecté sur ce téléphone.</p></div>`;
+}
+function partOpts(p,v){
+  if(!p)return '<option value="">Choisis d\'abord le projet</option>';
+  const o=x=>`<option${x===v?' selected':''}>${esc(x)}</option>`;
+  return `<option value="">Choisir</option>`+(p.parties.length?`<optgroup label="Parties de ce projet">${p.parties.map(o).join('')}</optgroup><optgroup label="Parties de base">${S.base.map(o).join('')}</optgroup>`:S.base.map(o).join(''));
+}
+function lignes(L,edit){
+  return L.map((m,i)=>`<div class="mat${m.x?' hors':''}"><div class="nm">${esc(m.a)}<small>${m.x?'Hors liste':esc(m.c)}</small></div>${edit?`<div class="stp"><button data-a="minus" data-i="${i}" aria-label="Moins">−</button><input class="qin" data-q="${i}" inputmode="decimal" value="${m.q}" aria-label="Quantité"><button data-a="plus" data-i="${i}" aria-label="Plus">+</button></div>`:`<span class="qty">× ${m.q}</span>`}</div>`).join('');
+}
+function vSortie(){
+  const d=S.dr,p=pj(d.pj),ret=d.type==='Retour';
+  return `<div class="top${ios()?' big':''}"><h1>${ret?'Retour à la shop':'Sortie de matériel'}</h1><button class="ib" data-a="refresh" aria-label="Actualiser les projets">${I.ref}</button></div><div class="scr">
+  <p class="who">${esc(S.nom)} ·<button data-a="out">changer</button></p>
+  <div class="flt${ret?' ret':''}" role="group" aria-label="Type">${['Sortie','Retour'].map(t=>`<button data-a="type" data-i="${t}" aria-pressed="${d.type===t}">${t==='Sortie'?'Je prends':'Je rapporte'}</button>`).join('')}</div>
+  <div class="lbl">Projet</div><div class="grp">
+   <label class="fld"><span class="fl">Nom de la job</span><select id="dpj"><option value="">${S.projets.some(x=>x.actif)?'Choisir':'Aucun projet en cours'}</option>${S.projets.filter(x=>x.actif).map(x=>`<option value="${esc(x.id)}"${x.id===d.pj?' selected':''}>${esc(x.nom)}</option>`).join('')}</select></label>
+   <label class="fld"><span class="fl">Partie du projet</span><select id="dpa"${p?'':' disabled'}>${partOpts(p,d.pa)}</select></label></div>
+  <div class="lbl">Matériel ${ret?'rapporté':'pris'}</div><div class="grp">${lignes(d.l,true)}<button class="row add" data-a="addart">${I.plus}Ajouter un article</button></div>
+  ${errBox()}
+  <button class="btn${ret?' ok':''}" data-a="enr"${S.busy?' disabled':''}>${S.busy?'Enregistrement…':(ret?'Enregistrer le retour':'Enregistrer la sortie')}</button>
+  </div>`+(S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:'')+nav();
+}
+function vHist(){
+  const H=S.hist;
+  const used=H?[...new Map(H.map(m=>[m.pj,m.pjNom])).entries()]:[];
+  const L=H?(S.fp?H.filter(m=>m.pj===S.fp):H):null;
+  return `<div class="top${ios()?' big':''}"><h1>Historique</h1><button class="ib" data-a="hist" aria-label="Actualiser">${I.ref}</button></div><div class="scr">
+  <p class="who">${S.admin?'Toutes les sorties et tous les retours':'Tes sorties et tes retours'}</p>
+  ${H&&H.length?`<div class="grp"><label class="fld"><span class="fl">Projet</span><select id="fp"><option value="">Tous les projets</option>${used.map(([id,n])=>`<option value="${esc(id)}"${id===S.fp?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div><div style="height:12px"></div>`:''}
+  ${errBox()}
+  ${!L?'<p class="empty">Chargement…</p>':L.length?`<div class="grp list">${L.map(m=>`<button class="row" data-a="mvt" data-i="${esc(m.no)}"><div class="rb"><div class="rt">${esc(m.pjNom)}</div><div class="rs">${esc(m.no)} · ${esc(m.pa)} · ${esc(m.date.slice(0,10))}${S.admin?' · '+esc(m.par):''}</div></div><span class="chip${m.type==='Retour'?' ok':''}">${esc(m.type)}</span></button>`).join('')}</div>`:`<p class="empty">Rien encore.<br>Tes sorties apparaîtront ici.</p>`}
+  </div>`+nav();
+}
+function vMvt(){
+  const m=(S.hist||[]).find(x=>x.no===S.cur);if(!m){S.view='hist';return vHist()}
+  return topBack(m.no,'hist','Historique')+`<div class="scr">
+  <div class="grp"><div class="fld"><span class="fl">Type</span><div class="ro"><span class="chip${m.type==='Retour'?' ok':''}">${esc(m.type)}</span></div></div>
+  <div class="fld"><span class="fl">Projet</span><div class="ro">${esc(m.pjNom)}</div></div>
+  <div class="fld"><span class="fl">Partie</span><div class="ro">${esc(m.pa)}</div></div>
+  <div class="fld"><span class="fl">Date et personne</span><div class="ro">${esc(m.date)} · ${esc(m.par)}</div></div></div>
+  <div class="lbl">Matériel</div><div class="grp">${lignes(m.l,false)}</div>
+  <p class="fine">Pour corriger une erreur, fais un retour (ou une sortie) de la différence.</p>
+  </div>`+nav();
+}
+function vProj(){
+  const A=S.projets.filter(p=>p.actif),T=S.projets.filter(p=>!p.actif);
+  const row=p=>`<button class="row" data-a="projet" data-i="${esc(p.id)}"><div class="rb"><div class="rt">${esc(p.nom)}</div><div class="rs">${esc(p.client||'Client à préciser')}${p.parties.length?' · '+p.parties.length+' partie'+(p.parties.length>1?'s':''):''}</div></div>${p.actif?'':'<span class="chip gr">Terminé</span>'}</button>`;
+  return `<div class="top${ios()?' big':''}"><h1>Projets</h1>${ios()?`<button class="ib" data-a="newpj" aria-label="Nouveau projet">${I.plus}</button>`:''}</div><div class="scr">
+  ${ios()?'':`<button class="btn sec" style="margin-top:4px" data-a="newpj">Nouveau projet</button>`}
+  <div class="lbl">En cours</div>${A.length?`<div class="grp list">${A.map(row).join('')}</div>`:'<p class="empty">Aucun projet en cours.<br>Crée le premier.</p>'}
+  ${T.length?`<div class="lbl">Terminés (cachés aux gérants)</div><div class="grp list">${T.map(row).join('')}</div>`:''}
+  <div class="lbl">Réglages</div><div class="grp"><button class="row" data-a="go" data-i="base"><div class="rb"><div class="rt">Parties de base</div><div class="rs">${esc(S.base.join(', ')||'Aucune')}</div></div></button></div>
+  </div>`+nav();
+}
+function vBilan(){
+  const B=S.bilan;
+  if(B==null)return '<div class="row rs">Chargement…</div>';
+  if(!B.length)return '<div class="row rs">Aucune sortie pour ce projet.</div>';
+  return B.map(g=>`<div class="sub">${esc(g.pa)}</div>`+g.l.map(r=>`<div class="mat${r.x?' hors':''}"><div class="nm">${esc(r.a)}<small>${r.x?'Hors liste':esc(r.c)}</small></div><span class="qty${r.q<0?' neg':''}">${+r.q.toFixed(2)}</span></div>`).join('')).join('');
+}
+function vProjet(){
+  const p=S.ed;if(!p){S.view='proj';return vProj()}
+  const nouveau=!p.id;
+  const f=(k,l,ph)=>`<label class="fld"><span class="fl">${l}</span><input data-pf="${k}" value="${esc(p[k])}" placeholder="${ph}"${k==='nom'?' id="pnom"':''}></label>`;
+  return topBack(nouveau?'Nouveau projet':p.nom,'proj','Projets')+`<div class="scr">
+  <div class="lbl">Projet</div><div class="grp">${f('nom','Nom de la job','Ex. : Condos Le Riverain')}${f('client','Client','Nom du client')}${f('adr','Adresse','Adresse du chantier')}</div>
+  <div class="lbl">Parties propres à ce projet</div><div class="grp">
+   ${p.parties.map((x,i)=>`<div class="mat"><div class="nm">${esc(x)}</div><button class="ib" data-a="delpart" data-i="${i}" aria-label="Retirer ${esc(x)}">${I.x}</button></div>`).join('')}
+   <div class="inl"><input id="np" placeholder="Ex. : Logement 103" aria-label="Nouvelle partie"><button class="ib" data-a="addpart">Ajouter</button></div></div>
+  <p class="fine">Les gérants voient ces parties en premier, puis les parties de base.</p>
+  ${errBox()}
+  <button class="btn" data-a="savepj"${S.busy?' disabled':''}>${S.busy==='pj'?'Enregistrement…':(nouveau?'Créer le projet':'Enregistrer les changements')}</button>
+  ${nouveau?'':`<div class="lbl">Bilan du matériel (sorties moins retours)</div><div class="grp">${vBilan()}</div>
+  <button class="btn sec" data-a="toggle"${S.busy?' disabled':''}>${p.actif?'Marquer le projet terminé':'Remettre le projet en cours'}</button>
+  ${p.actif?'<p class="fine">Pour supprimer ce projet, marque-le d\'abord terminé.</p>':'<button class="btn dan" data-a="askdel">Supprimer le projet</button>'}`}
+  </div>`+nav();
+}
+function vBase(){
+  return topBack('Parties de base','proj','Projets')+`<div class="scr">
+  <div class="info">Ces parties sont offertes dans tous les projets.</div>
+  <div class="lbl">Parties</div><div class="grp">
+   ${S.base.map((x,i)=>`<div class="mat"><div class="nm">${esc(x)}</div><button class="ib" data-a="delbase" data-i="${i}" aria-label="Retirer ${esc(x)}"${S.busy?' disabled':''}>${I.x}</button></div>`).join('')}
+   <div class="inl"><input id="nb" placeholder="Ex. : Alarme incendie" aria-label="Nouvelle partie de base"><button class="ib" data-a="addbase"${S.busy?' disabled':''}>Ajouter</button></div></div>
+  ${errBox()}
+  </div>`+nav();
+}
+function vInst(){
+  const T={ios:['iPhone',['Ouvre le lien de l\'app dans <b>Safari</b> (pas dans Chrome).','Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).','Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.','L\'icône Matériel apparaît. L\'app s\'ouvre sans barre d\'adresse.']],
+   android:['Android',['Ouvre le lien de l\'app dans <b>Chrome</b>.','Touche le menu <b>⋮</b> en haut à droite.','Choisis <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).','L\'icône apparaît avec tes autres apps.']]};
+  const order=ios()?['ios','android']:['android','ios'];
+  return `<div class="top${ios()?' big':''}"><h1>Installer l'app</h1></div><div class="scr">
+  ${order.map(k=>`<div class="lbl">${T[k][0]}</div><div class="grp">${T[k][1].map((t,i)=>`<div class="row"><span class="n">${i+1}</span><div class="rb">${t}</div></div>`).join('')}</div>`).join('')}
+  <p class="fine">Lien de l'app : <b>selectronix.github.io/materiel</b></p></div>`+nav();
+}
+function sheet(){
+  if(!S.sheet)return '';
+  return `<div class="ov" data-a="close"><div class="sh" role="dialog" aria-label="Ajouter un article"><div class="shh"><h2>Ajouter un article</h2><button class="ib" data-a="close" aria-label="Fermer">${ios()?'OK':I.x}</button></div>
+  <label class="srch">${I.srch}<input id="q" type="search" placeholder="Chercher : nmd 14, boîte, prise…" value="${esc(S.q)}" autocomplete="off"></label><div class="lst grp" id="lst"></div></div></div>`;
+}
+function drawList(){
+  const el=document.getElementById('lst');if(!el)return;
+  const q=norm(S.q.trim()),w=q.split(/\s+/).filter(Boolean);
+  const m=[];
+  for(let i=0;i<S.articles.length&&m.length<80;i++){const a=S.articles[i];if(!w.length||w.every(x=>a._n.includes(x)))m.push(i)}
+  el.innerHTML=m.map(i=>{const a=S.articles[i];return `<button class="row" data-a="pick" data-i="${i}"><div class="rb">${esc(a[1])}<div class="rs">${esc(a[0])}</div></div></button>`}).join('')
+   +(q?`<button class="row horsadd" data-a="hors">${I.plus}Ajouter « ${esc(S.q.trim())} » hors liste</button>`:'')
+   +(!w.length?'<div class="row rs">Écris quelques lettres pour chercher dans la liste.</div>':'');
+}
+function dlg(){
+  if(!S.dlg||!S.ed)return '';
+  return `<div class="ov c"><div class="dl" role="alertdialog" aria-label="Confirmer la suppression"><h2>Supprimer « ${esc(S.ed.nom)} » ?</h2><p>Le projet disparaît de l'app. Ses sorties restent dans l'historique et dans le registre. Tu ne pourras pas annuler.</p><div class="dla"><button data-a="nodel">Annuler</button><button class="del" data-a="yesdel">Supprimer</button></div></div></div>`;
+}
+let lastKey='',tt=null;
+function render(){
+  const key=S.view+S.cur+S.plat,s=ph.querySelector('.scr'),st=s?s.scrollTop:0;
+  ph.className='phone '+S.plat;
+  const V={sortie:vSortie,hist:vHist,mvt:vMvt,proj:vProj,projet:vProjet,base:vBase,inst:vInst,login:vLogin,load:vLoad};
+  ph.innerHTML=(V[S.view]||vSortie)()+sheet()+dlg();
+  const s2=ph.querySelector('.scr');if(s2&&key===lastKey)s2.scrollTop=st;
+  lastKey=key;
+  if(S.sheet)drawList();
+}
+function setInfos(r){
+  S.nom=r.nom;S.admin=!!r.admin;S.projets=r.projets||[];S.base=r.base||[];
+  S.articles=(r.articles||[]).map(a=>{a._n=norm(a[0]+' '+a[1]);return a});
+  if(S.dr.pj&&!pj(S.dr.pj))S.dr.pj=S.dr.pa='';
+}
+function fail(e){S.busy='';S.err=e.message||String(e);render()}
+function boot(){
+  S.view='load';S.err='';render();
+  const ses=S.jeton?run('matSession',S.jeton):Promise.resolve({erreur:'session'});
+  ses.then(r=>{
+    if(r&&!r.erreur){setInfos(r);S.view='sortie';render();return}
+    S.jeton=null;store.set('mat-jeton',null);
+    return run('matNoms').then(n=>{S.noms=n||[];S.view='login';render()});
+  }).catch(fail);
+}
+function loadHist(){S.hist=null;S.err='';render();run('matHistorique',S.jeton).then(h=>{S.hist=h||[];render()}).catch(fail)}
+function savePj(extra,msg){
+  const p=Object.assign({},S.ed,extra||{});
+  if(!String(p.nom||'').trim()){S.err='Entre le nom de la job.';render();return}
+  S.busy='pj';render();
+  run('matProjetSauver',S.jeton,p).then(r=>{S.busy='';S.projets=r.projets;const n=pj(r.id);S.ed=n?JSON.parse(JSON.stringify(n)):null;S.cur=r.id;
+    if(msg==='new'){S.bilan=[];}render()}).catch(fail);
+}
+function act(a,i,e){
+  const d=S.dr;
+  if(a!=='close')S.err='';
+  switch(a){
+   case 'boot':boot();return;
+   case 'login':{const u=document.getElementById('u').value,c=document.getElementById('c').value;
+     if(!u||!c){S.err=!u?'Choisis ton nom.':'Entre ton code personnel.';render();return}
+     S.busy='login';render();
+     run('matConnexion',{nom:u,code:c}).then(r=>{S.busy='';if(r.erreur){S.err=r.erreur;render();return}
+       S.jeton=r.jeton;store.set('mat-jeton',r.jeton);store.set('mat-nom',u);setInfos(r);S.view='sortie';render()}).catch(fail);return}
+   case 'out':{const j=S.jeton;S.jeton=null;store.set('mat-jeton',null);S.hist=null;S.fp='';run('matDeconnexion',j).catch(()=>{});boot();return}
+   case 'refresh':S.busy='';run('matSession',S.jeton).then(r=>{if(r.erreur){boot();return}setInfos(r);S.toast='Liste des projets à jour.';render();clearTimeout(tt);tt=setTimeout(()=>{S.toast='';render()},2500)}).catch(fail);return;
+   case 'go':
+     if(!S.admin&&(i==='proj'||i==='base'))i='sortie';
+     if(S.view==='projet'&&i==='proj')S.ed=null;
+     S.view=i;S.toast='';
+     if(i==='hist'&&!S.hist){loadHist();return}
+     break;
+   case 'hist':loadHist();return;
+   case 'type':d.type=i;break;
+   case 'addart':S.sheet=true;S.q='';render();{const q=document.getElementById('q');if(q)q.focus()}return;
+   case 'close':if(e&&e.target.closest('.sh')&&!e.target.closest('.shh [data-a]'))return;S.sheet=false;break;
+   case 'pick':{const [c,n]=S.articles[+i],ex=d.l.find(m=>m.c===c&&!m.x);if(ex)ex.q++;else d.l.push({c,a:n,q:1});S.sheet=false;break}
+   case 'hors':d.l.push({c:'',a:S.q.trim(),q:1,x:1});S.sheet=false;break;
+   case 'plus':d.l[+i].q=+(Number(d.l[+i].q)+1).toFixed(2);break;
+   case 'minus':d.l[+i].q=+(Number(d.l[+i].q)-1).toFixed(2);if(d.l[+i].q<=0)d.l.splice(+i,1);break;
+   case 'enr':{
+     if(!d.pj)S.err='Choisis le projet.';else if(!d.pa)S.err='Choisis la partie du projet.';else if(!d.l.length)S.err='Ajoute au moins un article.';else if(d.l.some(l=>!(Number(l.q)>0)))S.err='Vérifie les quantités.';
+     if(S.err)break;
+     S.busy='enr';render();
+     run('matEnregistrer',S.jeton,d).then(r=>{S.busy='';
+       S.toast=(d.type==='Retour'?'Retour ':'Sortie ')+r.no+' enregistré'+(d.type==='Retour'?'':'e')+' pour '+((pj(d.pj)||{}).nom||'le projet')+'.';
+       S.dr={pj:d.pj,pa:d.pa,type:'Sortie',l:[]};S.hist=null;render();
+       clearTimeout(tt);tt=setTimeout(()=>{S.toast='';if(S.view==='sortie')render()},4000)}).catch(fail);return}
+   case 'mvt':S.cur=i;S.view='mvt';break;
+   case 'projet':{const p=pj(i);if(!p)return;S.cur=i;S.ed=JSON.parse(JSON.stringify(p));S.view='projet';S.bilan=null;render();
+     run('matBilan',S.jeton,i).then(b=>{if(S.cur===i){S.bilan=b;render()}}).catch(fail);return}
+   case 'newpj':S.cur=null;S.ed={id:'',nom:'',client:'',adr:'',parties:[],actif:true};S.view='projet';render();{const n=document.getElementById('pnom');if(n)n.focus()}return;
+   case 'addpart':{const v=document.getElementById('np').value.trim();if(v&&!S.ed.parties.includes(v))S.ed.parties.push(v);render();const n=document.getElementById('np');if(n)n.focus();return}
+   case 'delpart':S.ed.parties.splice(+i,1);break;
+   case 'savepj':savePj(null,S.ed.id?'':'new');return;
+   case 'toggle':savePj({actif:!S.ed.actif});return;
+   case 'askdel':S.dlg=true;break;
+   case 'nodel':S.dlg=false;break;
+   case 'yesdel':{const id=S.ed.id;S.dlg=false;S.busy='pj';render();
+     run('matProjetSupprimer',S.jeton,id).then(r=>{S.busy='';S.projets=r.projets;S.ed=null;S.cur=null;if(S.dr.pj===id)S.dr.pj=S.dr.pa='';S.view='proj';render()}).catch(fail);return}
+   case 'addbase':case 'delbase':{
+     const L=S.base.slice();
+     if(a==='addbase'){const v=document.getElementById('nb').value.trim();if(!v||L.includes(v))return;L.push(v)}else L.splice(+i,1);
+     S.busy='base';render();
+     run('matBaseSauver',S.jeton,L).then(r=>{S.busy='';S.base=r.base;render();const n=document.getElementById('nb');if(n)n.focus()}).catch(fail);return}
+  }
+  render();
+}
+ph.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(t.tagName==='DIV'&&t.dataset.a==='close'&&e.target!==t)return;act(t.dataset.a,t.dataset.i,e)});
+ph.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;drawList();return}
+  if(t.dataset.pf&&S.ed){S.ed[t.dataset.pf]=t.value}
+  if(t.dataset.q!=null){const v=parseFloat(t.value.replace(',','.'));S.dr.l[+t.dataset.q].q=isNaN(v)?0:v}});
+ph.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='dpj'){S.dr.pj=t.value;const p=pj(t.value);if(!p||!(p.parties.includes(S.dr.pa)||S.base.includes(S.dr.pa)))S.dr.pa='';S.err='';render()}
+  else if(t.id==='dpa'){S.dr.pa=t.value;S.err=''}
+  else if(t.id==='fp'){S.fp=t.value;render()}
+  else if(t.dataset.q!=null){const i=+t.dataset.q;if(!(S.dr.l[i].q>0))S.dr.l.splice(i,1);render()}});
+ph.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='c')act('login');if(e.target.id==='np')act('addpart');if(e.target.id==='nb')act('addbase')}if(e.key==='Escape'&&(S.sheet||S.dlg)){S.sheet=false;S.dlg=false;render()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+}
+</script>
+</body>
+</html>
